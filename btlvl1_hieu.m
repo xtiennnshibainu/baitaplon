@@ -182,6 +182,9 @@ Tăng N làm việc lấy mẫu và đường vẽ mịn hơn; không làm thay 
 
 % =============================================================================================== 
 % H. CHUYEN NGHIEM SYMBOLIC THANH DU LIEU SO
+%{Mục đích chung của khối H là lấy các công thức toán học dạng ký hiệu (rSym, vSym, aSym, FSym tìm được ở khối D, E) 
+thay vào các mốc thời gian cụ thể (tNum tạo ra ở khối G) để thu được một bảng số liệu thực (dataNum) dùng cho việc lưu trữ, in kết quả và vẽ đồ thị.%}
+
 stateSym = [rSym; vSym; aSym; FSym];
 % Ghép 12 biểu thức theo thứ tự:
 % x y z vx vy vz ax ay az Fx Fy Fz 
