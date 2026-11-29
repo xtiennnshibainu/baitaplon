@@ -50,7 +50,11 @@ giúp đồng bộ với các hằng số q và m, từ đó đảm bảo quá t
 % =============================================================================================== 
 % C. LAP HE PHUONG TRINH VI PHAN
 % Khai báo biến thời gian symbolic t, lấy giá trị thực. 
+%{ syms: Lệnh khai báo biến ký hiệu (tạo ra biến có kiểu dữ liệu sym để tính toán đại số theo công thức, thay vì gán một con số cụ thể).
+t: Tên của biến, đại diện cho đại lượng thời gian.
+real: Điều kiện cho biến t, t phải là số thực (nếu ghi syms t thôi thì MATLAB hiểu t có thể là số phức) %} 
 syms t real
+
 % Khai báo ba hàm vận tốc chưa biết (chưa phải nghiệm). 
 syms vx(t) vy(t) vz(t)
 
@@ -73,10 +77,33 @@ eqns = diff(vUnknown, t) == Funknown / m;
 conds = [vx(0) == v0(1);
     vy(0) == v0(2);
     vz(0) == v0(3)];
+
+%{ Hai đoạn lệnh này dùng để thiết lập bài toán toán học trước khi đưa cho MATLAB giải ở bước sau. 
+Đầu tiên, dòng eqns chính là bước viết lại định luật II Newton (a = F/m) dưới dạng phương trình vi phân: hàm diff(vUnknown, t) lấy đạo hàm của vận tốc theo 
+thời gian t để ra gia tốc, còn dấu bằng kép == đóng vai trò là dấu bằng của phương trình toán học; 
+vì vận tốc và lực đều có 3 thành phần x, y, z nên chỉ một dòng này sẽ tự động tạo thành một hệ gồm 3 phương trình vi phân. 
+Tiếp theo, biến conds dùng để khai báo điều kiện ban đầu tại thời điểm t = 0, gắn vận tốc lúc xuất phát trên ba trục phải đúng bằng ba giá trị trong 
+vectơ v0 đã nhập—giúp MATLAB xác định được nghiệm cụ thể duy nhất của electron thay vì nghiệm tổng quát còn dính các hằng số tự do.
+
+>> Tại sao đầu dòng dùng 1 dấu =, mà bên trong lại dùng 2 dấu ==?
+1 dấu = là lệnh gán để lưu cả cụm công thức vào tên biến eqns và conds; còn 2 dấu == là dấu bằng toán học để báo cho MATLAB biết 
+đây là một phương trình cần đi tìm ẩn số.
+
+>> Tại sao điều kiện đầu conds chỉ có vận tốc v0 mà thiếu vị trí đầu r0?
+Vì trong điện từ trường đều, lực tác dụng chỉ phụ thuộc vào vận tốc chứ không phụ thuộc vào vị trí, nên hệ phương trình này chỉ cần vận tốc đầu để 
+giải ra công thức v(t). Còn vị trí đầu r0 sẽ được cộng thêm ở Khối E phía sau khi tích phân từ vận tốc ra tọa độ.
+
+>> Dòng eqns này đã ra kết quả vận tốc chưa?
+Chưa, hai biến eqns và conds ở đây mới chỉ là bước lập đề bài (thiết lập hệ phương trình và điều kiện đầu), phải xuống tới hàm dsolve ở 
+khối tiếp theo thì MATLAB mới bắt đầu giải. 
+%}
+
+
 %{ Khai báo: 
-vx(0) = v_x0 = v_0_1 
+vx(0) = v_x0 = v_0_1 --> giống như kiểu mấy cái y(0) = 1 để tìm hằng số C khi tính nguyên hàm vậy á
 vy(0) = v_y0 = v_0_2
 vz(0) = v_z0 = v_0_3
+
 >> Vì sao chưa đưa vị trí đầu vào hệ này? 
 Vì trong điện từ trường đều đang xét, phương trình vận tốc không phụ thuộc vị trí. 
 Vị trí đầu được dùng khi tích phân ở khối E.
