@@ -40,7 +40,12 @@ E = sym(EInput(:));
 
 %{ Mỗi dòng thực hiện:
 1. (:) chuyển dữ liệu thành vectơ cột.
-2. sym chuyển sang biểu diễn symbolic. %}
+2. sym chuyển sang biểu diễn symbolic. 
+Ba dòng lệnh này có nhiệm vụ chuẩn hóa dữ liệu đầu vào trước khi đưa vào giải phương trình. Cụ thể, mỗi dòng thực hiện hai bước từ trong ra ngoài: 
+đầu tiên, ký hiệu hai chấm trong ngoặc (:) giúp ép các tọa độ vị trí, vận tốc và điện trường về cùng một dạng vectơ cột dọc thống nhất—tức là dù người dùng nhập 
+số theo hàng ngang hay cột dọc thì máy đều xếp thẳng thành cột để cộng trừ khớp với vectơ từ trường B đã khai báo theo cột ở trên. 
+Tiếp theo, hàm sym bên ngoài sẽ chuyển các con số nhập vào sang dạng ký hiệu toán học chính xác thay vì số thập phân gần đúng, 
+giúp đồng bộ với các hằng số q và m, từ đó đảm bảo quá trình giải phương trình vi phân và kiểm tra nghiệm phía sau không bị lệch do sai số làm tròn. %}
 
 % =============================================================================================== 
 % C. LAP HE PHUONG TRINH VI PHAN
