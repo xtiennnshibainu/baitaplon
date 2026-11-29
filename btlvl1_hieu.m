@@ -132,6 +132,15 @@ vSym = simplify([S.vx; S.vy; S.vz]);
 vSym là biểu thức vận tốc đã biết theo t, khác với vUnknown trước khi giải.
 %}
 
+%{ 
+Simplify là hàm rút gọn biểu thức đại số có sẵn của MATLAB. 
+Sở dĩ tụi em phải rút gọn vSym ngay tại đây dù chưa in ra màn hình là vì kết quả thô 
+do dsolve giải ra thường rất dài và chứa nhiều cụm lượng giác hay số mũ phức chưa gom gọn. 
+Việc làm sạch công thức vSym ngay bước này giúp phép tích phân tìm tọa độ ở Khối E chạy nhanh và chính xác hơn, 
+đồng thời đảm bảo bước kiểm tra nghiệm check == 0 ở Khối F nhận diện đúng kết quả mà không báo lỗi oan, 
+trước khi đóng gói công thức hoàn chỉnh vào biến đầu ra out.vSym.
+%}
+
 % =============================================================================================== 
 % E. TINH VI TRI, GIA TOC VA LUC
 rSym = simplify(r0 + int(vSym, t, 0, t));
