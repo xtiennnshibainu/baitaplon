@@ -4,7 +4,7 @@ function out = tinhElectron(r0Input, v0Input, EInput, nPeriods)
 - Tên: tinhElectron.
 - Bốn đầu vào: r0Input, v0Input, EInput, nPeriods.
 - Một đầu ra: out.
-Tên tệp phải là tinhElectron.m. %} 
+%} 
 
 % =============================================================================================== 
 % A. KIEM TRA DU LIEU DAU VAO
